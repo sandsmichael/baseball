@@ -1,0 +1,13 @@
+[Unit]
+Description=Abner collectible market sales
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/code/baseball
+ExecStart=/home/ubuntu/envs/baseball-env/bin/python -m bball.collectables.market_collector import
+TimeoutStartSec=6h
+TimeoutStopSec=45

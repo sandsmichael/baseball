@@ -1,0 +1,13 @@
+[Unit]
+Description=Collect FanGraphs top-100 /499 Bowman median price history
+After=network-online.target baseball-api.service
+Wants=network-online.target
+Requires=baseball-api.service
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/code/baseball
+ExecStart=/home/ubuntu/envs/baseball-env/bin/python deploy/collect-prospect-prices.py
+TimeoutStartSec=4h

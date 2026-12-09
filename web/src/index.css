@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Geist Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.42 0.12 255);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.62 0.1 255);
+    --chart-1: oklch(0.55 0.15 255);
+    --chart-2: oklch(0.65 0.14 165);
+    --chart-3: oklch(0.7 0.15 65);
+    --chart-4: oklch(0.6 0.18 25);
+    --chart-5: oklch(0.55 0.15 300);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.42 0.12 255);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.72 0.12 250);
+    --primary-foreground: oklch(0.18 0.03 255);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.6 0.1 250);
+    --chart-1: oklch(0.7 0.13 250);
+    --chart-2: oklch(0.72 0.13 165);
+    --chart-3: oklch(0.78 0.14 70);
+    --chart-4: oklch(0.7 0.16 25);
+    --chart-5: oklch(0.7 0.14 300);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.72 0.12 250);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans antialiased;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+/* Prospect boards fit the content area; narrow screens use labeled stat grids. */
+.table-fit table { table-layout: fixed; width: 100%; }
+.table-fit th, .table-fit td { padding: .35rem .2rem; white-space: normal; overflow-wrap: anywhere; font-size: .75rem; }
+.table-fit th button { gap: .1rem; max-width: 100%; }
+.table-fit th button > span:last-child:empty { display: none; }
+.table-fit th:nth-child(3), .table-fit td:nth-child(3) { width: 16%; }
+.table-fit th svg { width: .6rem; flex-shrink: 0; }
+@media (min-width: 768px) {
+  .table-fit th.prospect-age, .table-fit td.prospect-age { width: 4rem; text-align: center; padding-inline: .5rem; white-space: nowrap; }
+}
+@media (max-width: 767px) {
+  .table-fit table, .table-fit thead, .table-fit tbody { display: block; }
+  .table-fit thead { position: static; }
+  .table-fit thead tr { display: flex; flex-wrap: wrap; padding: .4rem; gap: .3rem; }
+  .table-fit th, .table-fit th:nth-child(3) { display: block; width: auto; height: auto; }
+  .table-fit tbody tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: .5rem; gap: .4rem; }
+  .table-fit td, .table-fit td:nth-child(3) { display: block; width: auto; text-align: left; padding: 0; }
+  .table-fit td::before { content: attr(data-label); display: block; color: var(--muted-foreground); font-size: .65rem; }
+  .table-fit td:nth-child(3) { grid-column: span 2; }
+}

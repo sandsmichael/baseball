@@ -1,0 +1,18 @@
+[Unit]
+Description=eBay account deletion callback for accessioniq.com
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/code/baseball
+ExecStart=/home/ubuntu/envs/baseball-env/bin/uvicorn api.ebay_notifications:app --host 127.0.0.1 --port 8021 --no-access-log
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

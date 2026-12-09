@@ -1,0 +1,16 @@
+[Unit]
+Description=Abner baseball web frontend (Vite preview)
+After=network.target baseball-api.service
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/code/baseball/web
+Environment=API_URL=http://127.0.0.1:8020
+ExecStart=/usr/bin/npm run preview -- --host 127.0.0.1 --port 5180 --strictPort
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

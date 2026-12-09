@@ -1,0 +1,11 @@
+[Unit]
+Description=Abner collectible backfill schedule
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 UTC
+Persistent=true
+AccuracySec=1s
+Unit=baseball-market-backfill.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Abner collectible discover schedule
+
+[Timer]
+OnCalendar=*-*-* 00,12:00:00 UTC
+Persistent=true
+AccuracySec=1s
+Unit=baseball-market-discover.service
+
+[Install]
+WantedBy=timers.target

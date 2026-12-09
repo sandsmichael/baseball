@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily collection of /499 Bowman median price history
+
+[Timer]
+OnCalendar=*-*-* 06:00:00 UTC
+Persistent=true
+Unit=baseball-prospect-prices.service
+
+[Install]
+WantedBy=timers.target

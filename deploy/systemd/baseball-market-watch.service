@@ -1,0 +1,18 @@
+[Unit]
+Description=Abner collectible market watch
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/code/baseball
+ExecStart=/home/ubuntu/envs/baseball-env/bin/python -m bball.collectables.market_collector watch
+TimeoutStartSec=0
+TimeoutStopSec=45
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+[Unit]
+Description=Abner baseball API (FastAPI)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/code/baseball
+ExecStart=/home/ubuntu/envs/baseball-env/bin/uvicorn api.main:app --host 127.0.0.1 --port 8020
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

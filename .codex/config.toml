@@ -1,0 +1,3 @@
+# Equivalent to running Codex with --yolo in this project.
+# This disables sandboxing and approval prompts; use only in trusted workspaces.
+sandbox_mode = "danger-full-access"

@@ -1,5 +1,19 @@
+# Secrets
 .env
-browser/
+secrets/
+
+# Local data store
+/data/
+*.pkl
+
+# Python
 __pycache__/
-*.csv
-*.xlsx
+*.egg-info/
+.pytest_cache/
+
+# Web
+web/node_modules/
+web/dist/
+
+# Public deployment bundle
+web/dist-public/
